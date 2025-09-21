@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Elexplaza - Electronics in 24H</title>
+  <style>
+    /* RESET */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body, html {
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    /* VIDEO BACKGROUND */
+    .video-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      min-width: 100%;
+      min-height: 100%;
+      z-index: -2;
+      object-fit: cover;
+    }
+
+    /* PURPLE OVERLAY */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(200, 0, 255, 0.5
+      ); /* Purple with 30% opacity */
+      z-index: -1;
+    }
+
+    /* NAVBAR */
+    nav {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background-color: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(10px);
+      position: fixed;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-left img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .nav-left h1,h2 {
+      color: white;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-right a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .nav-right a:hover {
+      color: #ffccff;
+    }
+
+    .search-box {
+      padding: 5px 10px;
+      border: none;
+      border-radius: 20px;
+      outline: none;
+    }
+
+    /* MAIN SECTION */
+    .home-content {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding-top: 80px;
+    }
+
+    .home-content h1 {
+      font-size: 60px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+      color: #fff;
+    }
+
+    .home-content p {
+      font-size: 22px;
+      max-width: 600px;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        padding: 10px 20px;
+      }
+
+      .nav-right {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .home-content h1 {
+        font-size: 36px;
+      }
+
+      .home-content p {
+        font-size: 16px;
+        padding: 0 20px;
+      }
+    }
+    .category-section {
+      background: linear-gradient(to bottom right, #d1b3ff, #9b59b6);
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .category-section h2 {
+      color: #fff;
+      font-size: 2.8rem;
+      margin-bottom: 40px;
+      font-weight: 700;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .category-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .category-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .category-card h3 {
+      color: #6a0dad;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .category-card p {
+      font-size: 1rem;
+      color: #555;
+    }
+     
+  </style>
+</head>
+<body>
+
+
+   <!-- Video Background -->
+  <video autoplay muted loop class="video-bg">
+    <source src="assests/bg-video.mp4" type="video/mp4" />
+    Your browser does not support HTML5 video.
+  </video>
+
+  <!-- Purple Transparent Overlay -->
+  <div class="overlay"></div>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-left">
+      <img src="assests/logo.png" alt="Logo" />
+      <h2>Elexplaza</h2>
+    </div>
+    <div class="nav-right">
+      <a href="#home">Home</a>
+      <a href="About.html">About Us</a>
+      <a href="Product.html">Products</a>
+      <a href="AI.html">AI Suggestions</a>
+      <a href="lms.html">LMS</a> 
+      <a href="all-projects.html">blog</a>
+      <a href="contact.html">Contact us</a>
+      
+    </div>
+  </nav>
+
+
+  <!-- Home Content -->
+  <section class="home-content" id="home">
+    <h1>Welcome to Elexplaza</h1>
+    <p><b>Not just components, the starting circuit for every innovator.</b></p>
+  </section>
+
+<!-- ABOUT US SECTION -->
+<section id="about" style="margin-top: 80px; background: linear-gradient(to bottom right, #f5f0ff, #e3d4ff); padding: 60px 20px;">
+  <h1 style="text-align: center; color: #6a0dad; font-size: 2.5rem; margin-bottom: 30px;">About Elexplaza</h1>
+
+  <div class="swiper mySwiper">
+    <div class="swiper-wrapper">
+
+      <!-- Slide 1 -->
+      <div class="swiper-slide">
+        <img src="https://img.freepik.com/premium-photo/group-young-people-working-electronics_662214-456533.jpg" alt="Who We Are"/>
+        <div class="card-text">
+          <h3>Who We Are</h3>
+          <p>Your one-stop shop for sensors, components, and DIY innovation kits for creators.</p>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="swiper-slide">
+        <img src="https://th.bing.com/th/id/R.b476819250e8e0265801421e10e72423?rik=BRwQPEu%2fnSf9Rg&riu=http%3a%2f%2fheavenlightelectronic.com%2fwp-content%2fuploads%2f2024%2f12%2fdepositphotos_116294674-Circuits-creation-with-electronic-components.webp&ehk=wJnVBPCEdUKpmCQCL4F2DOKhCn1Y6Wh9O1PWxfYeel0%3d&risl=&pid=ImgRaw&r=0" alt="Our Vision"/>
+        <div class="card-text">
+          <h3>Our Vision</h3>
+          <p>Helping every techie transform ideas into working electronics projects with ease.</p>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="swiper-slide">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.50hXVvwNBmVPkBUcDJiVMAHaE7?rs=1&pid=ImgDetMain&o=7&rm=3" alt="How We Work"/>
+        <div class="card-text">
+          <h3>How We Work</h3>
+          <p>Browse → Cart → AI Ideas → 24hr Delivery. Designed for quick creativity.</p>
+        </div>
+      </div>
+
+      <!-- Slide 4 -->
+      <div class="swiper-slide">
+        <img src="https://t4.ftcdn.net/jpg/05/04/94/07/360_F_504940767_qmsHiPdtqFGdDLh8KPZkewd5BufvV56G.jpg" alt="Why Us?"/>
+        <div class="card-text">
+          <h3>Why Us?</h3>
+          <p>Because we go beyond components – we offer full project inspiration with every order.</p>
+        </div>
+      </div>
+
+      <!-- Slide 5 -->
+      <div class="swiper-slide">
+        <img src="https://img.freepik.com/premium-photo/goal-setting-towards-planning-future-silhouettes-group-businessmen-holding-target-boards-with-flags-planted-mountain-concept-clear-planning-process-teamwork_1028938-187120.jpg" alt="Our Goal"/>
+        <div class="card-text">
+          <h3>Our Goal</h3>
+          <p>To power every student's journey from "what to build" to "I built this".</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Pagination bullets -->
+    <div class="swiper-pagination"></div>
+  </div>
+</section>
+
+<!-- Swiper CSS -->
+<link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css"/>
+
+<!-- Swiper JS -->
+<script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+<script>
+  const swiper = new Swiper(".mySwiper", {
+    effect: "coverflow",
+    grabCursor: true,
+    centeredSlides: true,
+    loop: true,
+    speed: 800, // smoother transitions
+    autoplay: {
+      delay: 2500,
+      disableOnInteraction: false,
+    },
+    coverflowEffect: {
+      rotate: 0,
+      stretch: -100,
+      depth: 200,
+      modifier: 1,
+      slideShadows: true,
+    },
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true,
+    },
+    breakpoints: {
+      0: { 
+        slidesPerView: 1.1, 
+        spaceBetween: 10 
+      },
+      768: { 
+        slidesPerView: 2, 
+        spaceBetween: 30 
+      },
+      1024: { 
+        slidesPerView: 3, 
+        spaceBetween: 40 
+      }
+    }
+  });
+</script>
+
+<style>
+  .swiper {
+    width: 100%;
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+
+  .swiper-slide {
+    background: #fff;
+    border-radius: 20px;
+    text-align: center;
+    width: 300px;
+    height: 400px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    transition: transform 0.4s ease;
+    overflow: hidden;
+  }
+
+  .swiper-slide img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+  }
+
+  .card-text {
+    padding: 20px;
+  }
+
+  .card-text h3 {
+    color: #6a0dad;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+  }
+
+  .card-text p {
+    font-size: 0.95rem;
+    color: #555;
+  }
+
+  .swiper-pagination-bullets {
+    bottom: 10px;
+  }
+
+  @media (max-width: 768px) {
+    .swiper-slide {
+      width: 85%;
+      height: auto;
+    }
+    .swiper-slide img {
+      height: 200px;
+    }
+    .card-text p {
+      font-size: 0.9rem;
+    }
+  }
+</style>
+
+<!-- KEY NUMBERS / ACHIEVEMENTS -->
+<section id="achievements" style="padding:80px 20px; background:#f9f6ff;">
+  <h2 style="color:#6a0dad; font-size:2.5rem; text-align:center; font-weight:700; margin-bottom:50px;">
+    Our Achievements
+  </h2>
+
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:40px; max-width:1100px; margin:auto; text-align:center;">
+    
+    <!-- Counter 1 -->
+    <div style="background:white; padding:30px 20px; border-radius:16px; box-shadow:0 6px 16px rgba(0,0,0,0.08);">
+      <div style="font-size:2.5rem; color:#6a0dad;">👩‍🎓</div>
+      <h3 style="color:#6a0dad; font-size:2rem; margin:15px 0;" class="counter" data-target="300">0</h3>
+      <p style="color:#444; font-size:1rem;">Project Researches</p>
+    </div>
+
+    <!-- Counter 2 -->
+    <div style="background:white; padding:30px 20px; border-radius:16px; box-shadow:0 6px 16px rgba(0,0,0,0.08);">
+      <div style="font-size:2.5rem; color:#6a0dad;">🔧</div>
+      <h3 style="color:#6a0dad; font-size:2rem; margin:15px 0;" class="counter" data-target="10">0</h3>
+      <p style="color:#444; font-size:1rem;">Projects Completed</p>
+    </div>
+
+    <!-- Counter 3 -->
+    <div style="background:white; padding:30px 20px; border-radius:16px; box-shadow:0 6px 16px rgba(0,0,0,0.08);">
+      <div style="font-size:2.5rem; color:#6a0dad;">📚</div>
+      <h3 style="color:#6a0dad; font-size:2rem; margin:15px 0;" class="counter" data-target="20">0</h3>
+      <p style="color:#444; font-size:1rem;">Courses Offered</p>
+    </div>
+
+    <!-- Counter 4 -->
+    <div style="background:white; padding:30px 20px; border-radius:16px; box-shadow:0 6px 16px rgba(0,0,0,0.08);">
+      <div style="font-size:2.5rem; color:#6a0dad;">🏆</div>
+      <h3 style="color:#6a0dad; font-size:2rem; margin:15px 0;" class="counter" data-target="10">0</h3>
+      <p style="color:#444; font-size:1rem;">Months of Experience</p>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  // Counter animation
+  const counters = document.querySelectorAll('.counter');
+  const speed = 200; // smaller = faster
+
+  const animateCounters = () => {
+    counters.forEach(counter => {
+      const updateCount = () => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        const increment = Math.ceil(target / speed);
+
+        if (count < target) {
+          counter.innerText = count + increment;
+          setTimeout(updateCount, 30);
+        } else {
+          counter.innerText = target;
+        }
+      };
+      updateCount();
+    });
+  };
+
+  // Trigger only when visible on screen
+  const section = document.getElementById('achievements');
+  const observer = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      animateCounters();
+      observer.disconnect(); // run once
+    }
+  });
+  observer.observe(section);
+</script>
+
+
+  <section class="category-section" id="categories">
+    <h2>Shop by Categories</h2>
+    <div class="category-grid">
+      <div class="category-card" onclick="window.location.href='Product.html?category=Microcontrollers'">
+  <h3>Microcontrollers</h3>
+  <p>Arduino, ESP32, Raspberry Pi and more</p>
+</div>
+<div class="category-card" onclick="window.location.href='Product.html?category=sensors'">
+  <h3>Sensors</h3>
+  <p>MAX, EMG, MPU, IR and more</p>
+</div>
+<div class="category-card" onclick="window.location.href='Product.html?category=wires and boards'">
+  <h3>Wires and Boards</h3>
+  <p>Breadboard, jumper wires and more</p>
+</div>
+<div class="category-card" onclick="window.location.href='Product.html?category=Power tools'">
+  <h3>Power tools</h3>
+  <p>Multimeter, Handheld Buffing Machine and more</p>
+</div>
+
+    </div>
+  </section>
+
+
+<style>
+  /* Grid layout for products */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* Individual product card */
+  .product-card {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+  }
+  .product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+  }
+
+  /* Product image */
+  .product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    background: #f5f5f5;
+    padding: 20px;
+  }
+
+  /* Product name */
+  .product-name {
+    font-size: 1.25rem;
+    color: #6a0dad;
+    font-weight: 700;
+    text-align: center;
+    margin: 12px 0 10px;
+    flex-grow: 1;
+  }
+
+  /* Buttons container */
+  .btn-group {
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 20px 20px;
+  }
+
+  /* Buttons */
+  .btn {
+    flex: 1;
+    margin: 0 6px;
+    padding: 10px 0;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    color: #fff;
+  }
+
+  .btn-buy {
+    background: #8e44ad;
+  }
+  .btn-buy:hover {
+    background: #732d91;
+  }
+
+  .btn-cart {
+    background: #6a0dad;
+  }
+  .btn-cart:hover {
+    background: #4b067b;
+  }
+
+  /* Modal styles */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: auto;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s ease forwards;
+  }
+
+  .modal-content {
+    background: #fff;
+    margin: 5% auto;
+    border-radius: 20px;
+    padding: 25px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    text-align: center;
+    position: relative;
+    animation: slideIn 0.3s ease forwards;
+  }
+
+  .modal-content img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    margin-bottom: 20px;
+  }
+
+  .modal-content h3 {
+    color: #6a0dad;
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+  }
+
+  .modal-content p {
+    color: #555;
+    font-size: 1rem;
+    margin-bottom: 25px;
+  }
+
+  .modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .modal-buttons button {
+    background: #6a0dad;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+  }
+
+  .modal-buttons button:hover {
+    background: #4b067b;
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #6a0dad;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  /* Cart Sidebar */
+  .cart-sidebar {
+    position: fixed;
+    top: 0; right: -350px;
+    width: 320px;
+    height: 100vh;
+    background: #fff;
+    box-shadow: -4px 0 15px rgba(0,0,0,0.3);
+    padding: 25px 20px;
+    transition: right 0.4s ease;
+    z-index: 1100;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cart-sidebar.active {
+    right: 0;
+  }
+
+  .cart-sidebar h3 {
+    color: #6a0dad;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+
+  #cartItems {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+    flex-grow: 1;
+    overflow-y: auto;
+  }
+
+  #cartItems li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  #checkoutBtn, #closeCartBtn {
+    background: #6a0dad;
+    color: white;
+    border: none;
+    padding: 12px 0;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 12px;
+    width: 100%;
+    transition: background-color 0.3s ease;
+  }
+  #checkoutBtn:hover, #closeCartBtn:hover {
+    background: #4b067b;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+
+  @keyframes slideIn {
+    from {transform: translateY(-30px);}
+    to {transform: translateY(0);}
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .product-grid {
+      grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    }
+    .cart-sidebar {
+      width: 100%;
+    }
+  }
+</style>
+<script>
+  function redirectToCategory(category) {
+    const encoded = encodeURIComponent(category);
+    window.location.href = `Product.html?category=${encoded}`;
+  }
+
+</script>
+
+<!-- COURSES -->
+<section id="products" style="padding:80px 20px; background:#fff;">
+  <h2 style="color:#6a0dad; font-size:2.5rem; text-align:center; font-weight:700; margin-bottom:40px;">
+    Our Courses
+  </h2>
+
+  <div class="course-carousel">
+    <button class="scroll-btn left" onclick="scrollCourses(-1)">&#10094;</button>
+    <div class="course-track">
+
+      <!-- Course 1: Frontend Development -->
+      <div class="course-card">
+        <img src="https://miro.medium.com/v2/resize:fit:1192/1*tcyIYRA_lF-A1AqZz-lm5A.png" alt="Frontend Development">
+        <h3>Frontend Development</h3>
+        <p>Build beautiful and responsive websites using HTML, CSS, and JavaScript.</p>
+        <a href="lms.html?id=Frontend%20Development" class="course-btn">Explore</a>
+      </div>
+
+      <!-- Course 2: AI for Beginners -->
+      <div class="course-card">
+        <img src="https://tse4.mm.bing.net/th/id/OIP.NJfcKJOqt57JhfrvBHbHzwHaEP?w=620&h=355&rs=1&pid=ImgDetMain&o=7&rm=3" alt="AI for Beginners">
+        <h3>AI for Beginners</h3>
+        <p>Understand AI fundamentals and create your first AI project.</p>
+        <a href="lms.html?id=ai-beginners" class="course-btn">Explore</a>
+      </div>
+
+      <!-- Course 3: Digital Marketing - SEO for Techies -->
+      <div class="course-card">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.ZfCzy1n6ojby6PhW7ZmX4QHaE7?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Digital Marketing - SEO for Techies">
+        <h3>Digital Marketing - SEO for Techies</h3>
+        <p>Learn SEO strategies and optimize websites to rank higher.</p>
+        <a href="lms.html?id=Digital%20Marketing%20-%20SEO%20for%20Techies" class="course-btn">Explore</a>
+      </div>
+
+      <!-- Course 4: Foundation of ML -->
+      <div class="course-card">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.EZeP9vSGOADD1MSdiDctcgHaE7?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Foundation of ML">
+        <h3>Foundation of ML</h3>
+        <p>Learn the basics of machine learning and build ML models.</p>
+        <a href="lms.html?id=Foundation%20of%20ML" class="course-btn">Explore</a>
+      </div>
+
+    </div>
+    <button class="scroll-btn right" onclick="scrollCourses(1)">&#10095;</button>
+  </div>
+
+  <div style="text-align:center; margin-top:30px;">
+    <a href="lms.html" style="background:#6a0dad; color:#fff; padding:12px 28px; border-radius:30px; text-decoration:none; font-weight:600; box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+      Show All Courses →
+    </a>
+  </div>
+</section>
+
+<style>
+  /* Carousel wrapper */
+  .course-carousel {
+    position: relative;
+    max-width: 1200px;
+    margin: auto;
+    overflow: hidden;
+  }
+
+  /* Track */
+  .course-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 10px;
+  }
+  .course-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Card */
+  .course-card {
+    flex: 0 0 300px;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    transition: transform 0.3s ease;
+  }
+  .course-card:hover {
+    transform: translateY(-8px);
+  }
+  .course-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+  .course-card h3 {
+    font-size: 1.25rem;
+    color: #6a0dad;
+    margin: 15px 10px 5px;
+  }
+  .course-card p {
+    font-size: 0.95rem;
+    color: #555;
+    margin: 0 10px 15px;
+    min-height: 50px;
+  }
+  .course-btn {
+    display: block;
+    text-align: center;
+    background: #6a0dad;
+    color: white;
+    padding: 10px;
+    margin: 0 15px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.3s;
+  }
+  .course-btn:hover {
+    background: #530c9c;
+  }
+
+  /* Scroll buttons */
+  .scroll-btn {
+    position: absolute;
+    top: 40%;
+    transform: translateY(-50%);
+    background: rgba(106,13,173,0.9);
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    transition: background 0.3s;
+    z-index: 10;
+  }
+  .scroll-btn:hover {
+    background: rgba(106,13,173,1);
+  }
+  .scroll-btn.left {
+    left: -10px;
+  }
+  .scroll-btn.right {
+    right: -10px;
+  }
+</style>
+
+<script>
+  function scrollCourses(direction) {
+    const track = document.querySelector('.course-track');
+    const cardWidth = document.querySelector('.course-card').offsetWidth + 20; 
+    track.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
+  }
+</script>
+
+
+<!-- BLOGS / PROJECTS SECTION -->
+<section class="blogs">
+  <h2 style="text-align:center; font-size:2rem; color:#6a0dad; margin-bottom:30px;">
+    Our Projects
+  </h2>
+
+  <div class="blog-carousel">
+    <div class="blog-track">
+      <!-- Blog Card 1 -->
+      <a href="blog.html?id=smart-irrigation" class="blog-card">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.Fw6MvznbJr4r_JTR393p6wHaD8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Smart Irrigation">
+        <div class="blog-overlay">
+          <span class="category">IoT</span>
+          <h3>Smart Irrigation</h3>
+        </div>
+      </a>
+
+      <!-- Blog Card 2 -->
+      <a href="blog.html?id=voice-home-automation" class="blog-card">
+        <img src="https://blog.techdesign.com/wp-content/uploads/2018/06/Smart-Home_800.jpg" alt="Home Automation">
+        <div class="blog-overlay">
+          <span class="category">Automation</span>
+          <h3>Voice Controlled Home</h3>
+        </div>
+      </a>
+
+      <!-- Blog Card 3 -->
+      <a href="blog.html?id=smart-waste-bin" class="blog-card">
+        <img src="https://blog.velosiot.com/hs-fs/hubfs/smart%20bin.jpg?width=1788&name=smart%20bin.jpg" alt="Smart Waste Bin">
+        <div class="blog-overlay">
+          <span class="category">IoT</span>
+          <h3>Smart Waste Bin</h3>
+        </div>
+      </a>
+
+      <!-- Blog Card 4 -->
+      <a href="blog.html?id=gesture-robot" class="blog-card">
+        <img src="https://rootsaid.com/wp-content/uploads/2018/07/GestureControllled.jpg" alt="Gesture Robot">
+        <div class="blog-overlay">
+          <span class="category">Robotics</span>
+          <h3>Gesture Controlled Robot</h3>
+        </div>
+      </a>
+
+      <!-- Blog Card 5 -->
+      <a href="blog.html?id=solar-tracker" class="blog-card">
+        <img src="https://i.ytimg.com/vi/Okvyq91Q-0k/maxresdefault.jpg" alt="Solar Tracker">
+        <div class="blog-overlay">
+          <span class="category">Renewable</span>
+          <h3>Dual Axis Solar Tracker</h3>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- View All Button -->
+  <div style="text-align:center; margin-top:30px;">
+    <a href="all-projects.html" class="view-all-btn">View All Projects</a>
+  </div>
+</section>
+
+<style>
+.blogs {
+  padding:60px 20px;
+  background:#f9f6ff;
+}
+
+.blog-carousel {
+  overflow:hidden;
+  position:relative;
+  max-width:100%;
+}
+
+.blog-track {
+  display:flex;
+  gap:24px;
+  animation: scrollBlogs 30s linear infinite;
+}
+
+.blog-card {
+  position:relative;
+  min-width:300px;
+  max-width:300px;
+  height:420px;
+  border-radius:18px;
+  overflow:hidden;
+  flex-shrink:0;
+  text-decoration:none;
+  color:white;
+  box-shadow:0 6px 18px rgba(0,0,0,0.15);
+  transition:transform 0.3s;
+}
+
+.blog-card:hover {
+  transform:scale(1.05);
+}
+
+.blog-card img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.blog-overlay {
+  position:absolute;
+  bottom:0; left:0; right:0;
+  padding:18px;
+  background:linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0));
+}
+
+.blog-overlay .category {
+  font-size:0.9rem;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  color:#ffdd57;
+}
+
+.blog-overlay h3 {
+  margin-top:6px;
+  font-size:1.2rem;
+  font-weight:600;
+}
+
+.view-all-btn {
+  display:inline-block;
+  padding:12px 28px;
+  background:#6a0dad;
+  color:#fff;
+  font-size:1rem;
+  border-radius:30px;
+  text-decoration:none;
+  transition:0.3s;
+}
+.view-all-btn:hover {
+  background:#520a9e;
+}
+
+@keyframes scrollBlogs {
+  0% { transform:translateX(0); }
+  100% { transform:translateX(-50%); }
+}
+</style>
+
+
+
+<!-- FAQ SECTION BELOW EXPLORE COMPONENTS -->
+<section class="faq-section">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-container">
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFAQ(0)">
+        What is Elexplaza and what do we offer?
+      </div>
+      <div class="faq-answer">
+        Elexplaza is an e-commerce platform that provides electrical, electronic components and iot kit for projects. 
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFAQ(1)">
+        How fast is the delivery service?
+      </div>
+      <div class="faq-answer">
+       We typically deliver products within 3 to 4 working days across India. However, for customers located within Chennai, same-day or next-day delivery is often available, depending on your location and order time.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFAQ(2)">
+        Can beginners get project help here?
+      </div>
+      <div class="faq-answer">
+        Absolutely! Our AI chatbot suggests project ideas based on the components you select — perfect for beginners. Plus, we provide free one-on-one technical support via WhatsApp to help you build with confidence.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFAQ(3)">
+        What are the payment options available?
+      </div>
+      <div class="faq-answer">
+        We accept UPI and cash on delivery in select locations.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFAQ(4)">
+        How do I track my order?
+      </div>
+      <div class="faq-answer">
+        You can track your orders in your dashboard or use the tracking ID sent to your registered mobile/email.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ STYLE -->
+<style>
+  .faq-section {
+    background: linear-gradient(to bottom right, #f5f0ff, #e3d4ff);
+    padding: 60px 20px;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .faq-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    color: #2c1a6c;
+    margin-bottom: 30px;
+  }
+
+  .faq-container {
+    max-width: 900px;
+    margin: auto;
+  }
+
+  .faq-item {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .faq-question {
+    background-color: #dcd0f7;
+    padding: 18px 20px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2c1a6c;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .faq-question::after {
+    content: '+';
+    font-size: 1.5rem;
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    color: #6a42d8;
+    transition: transform 0.3s ease;
+  }
+
+  .faq-item.open .faq-question::after {
+    content: '−';
+    transform: rotate(180deg);
+  }
+
+  .faq-answer {
+    display: none;
+    padding: 15px 20px;
+    color: #444;
+    font-size: 1rem;
+    background-color: #f9f9ff;
+    border-top: 1px solid #e0d8ff;
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<!-- FAQ SCRIPT -->
+<script>
+  function toggleFAQ(index) {
+    const items = document.querySelectorAll(".faq-item");
+    items.forEach((item, i) => {
+      const answer = item.querySelector(".faq-answer");
+      if (i === index) {
+        const isOpen = item.classList.contains("open");
+        item.classList.toggle("open");
+        answer.style.display = isOpen ? "none" : "block";
+      } else {
+        item.classList.remove("open");
+        item.querySelector(".faq-answer").style.display = "none";
+      }
+    });
+  }
+</script>
+<script>
+  window.addEventListener("DOMContentLoaded", async () => {
+    const userId = localStorage.getItem("userId");
+    if (!userId) return;
+
+    const res = await fetch("http://localhost:3000/user?id=" + userId);
+    const data = await res.json();
+
+    if (data.success) {
+      const user = data.user;
+      const welcome = document.createElement("p");
+      welcome.innerHTML = `Welcome <b>${user.name}</b>!`;
+      welcome.style.color = "#fff";
+      welcome.style.fontSize = "18px";
+      welcome.style.textAlign = "center";
+      document.body.prepend(welcome); // Or add to a navbar, etc.
+    }
+  });
+</script>
+
+<!-- MODERN FOOTER -->
+<footer style="background: #9d45c5; color: #fff; font-family: 'Segoe UI', sans-serif; padding: 60px 20px 30px;">
+  <div style="max-width: 1200px; margin: auto; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between;">
+
+    <!-- Logo and Description -->
+    <div style="flex: 1 1 250px;">
+      <img src="assests/logo.png" alt="Elexplaza Logo" style="height: 55px; margin-bottom: 15px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));" />
+      <p style="color: #ffffff; font-size: 15.5px; line-height: 1.6;">
+        <strong>Elexplaza</strong> — your go-to electronics store for microcontrollers, sensors, and project kits. Powered by same-day delivery and AI project suggestions.
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div style="flex: 1 1 200px;">
+      <h3 style="font-size: 18px; color: #fff; margin-bottom: 18px;">Quick Links</h3>
+      <ul style="list-style: none; padding: 0; line-height: 2;">
+        <li><a href="Home.html" style="color: #ffffff; text-decoration: none;">🏠 Home</a></li>
+        <li><a href="About.html" style="color: #ffffff; text-decoration: none;">👤 About Us</a></li>
+        <li><a href="Product.html" style="color: #ffffff; text-decoration: none;">📦 Products</a></li>
+        <li><a href="AI.html" style="color: #ffffff; text-decoration: none;">🤖 AI Suggestions</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Info -->
+    <div style="flex: 1 1 220px;">
+      <h3 style="font-size: 18px; color: #fff; margin-bottom: 18px;">Get in Touch</h3>
+      <p style="margin: 8px 0;">📧 <a href="mailto:support@elexplaza.in" style="color: #c2b7f0;">support@elexplaza.in</a></p>
+      <p style="margin: 8px 0;">📞 <a href="tel:+917448558789" style="color: #c2b7f0;">+91 74485 58789</a></p>
+      <p style="margin: 8px 0;">📍 Semmencheri, Chennai, India</p>
+    </div>
+
+    <!-- Social Media -->
+    <div style="flex: 1 1 180px;">
+      <h3 style="font-size: 18px; color: #fff; margin-bottom: 18px;">Follow Us</h3>
+      <div style="display: flex; gap: 15px;">
+        <a href="https://instagram.com" target="_blank">
+          <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" style="height: 32px; border-radius: 8px;" />
+        </a>
+        <a href="https://linkedin.com" target="_blank">
+          <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn" style="height: 32px; border-radius: 8px;" />
+        </a>
+        <a href="https://wa.me/+917448558789" target="_blank">
+          <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp" style="height: 32px; border-radius: 8px;" />
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Divider -->
+  <div style="margin-top: 40px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 15px; text-align: center; font-size: 14px; color: #ccc;">
+    &copy; 2025 <strong>Elexplaza</strong>. Built with 💡 in India.
+  </div>
+</footer>
+
+
+
+
+</body>
+</html>

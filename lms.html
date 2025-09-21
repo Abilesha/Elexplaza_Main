@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Courses</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f9f6ff;
+      color: #333;
+    }
+
+    header {
+      background: #6a0dad;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+
+    .course-container {
+      max-width: 1200px;
+      margin: 50px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      padding: 0 20px;
+    }
+
+    .course-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+      transition: transform 0.3s ease;
+    }
+    .course-card:hover {
+      transform: translateY(-8px);
+    }
+    .course-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .course-card h3 {
+      font-size: 1.25rem;
+      color: #6a0dad;
+      margin: 15px 15px 8px;
+    }
+    .course-card p {
+      font-size: 0.95rem;
+      color: #555;
+      margin: 0 15px 20px;
+    }
+    .course-btn {
+      display: block;
+      text-align: center;
+      background: #6a0dad;
+      color: white;
+      padding: 12px;
+      margin: 0 15px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+    .course-btn:hover {
+      background: #530c9c;
+    }
+
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Explore Our Courses</h1>
+    <p>Learn, Build & Grow with our curated programs</p>
+  </header>
+
+  <div class="course-container">
+    <!-- Frontend Development -->
+    <div class="course-card">
+      <img src="https://miro.medium.com/v2/resize:fit:1192/1*tcyIYRA_lF-A1AqZz-lm5A.png" alt="Frontend Development">
+      <h3>Frontend Development</h3>
+      <p>Build beautiful and responsive websites using HTML, CSS, and JavaScript.</p>
+      <a href="course.html?id=Frontend%20Development" class="course-btn">View Details</a>
+    </div>
+
+    <!-- AI for Beginners -->
+    <div class="course-card">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.NJfcKJOqt57JhfrvBHbHzwHaEP?w=620&h=355&rs=1&pid=ImgDetMain&o=7&rm=3" alt="AI for Beginners">
+      <h3>AI for Beginners</h3>
+      <p>Understand AI fundamentals and create your first AI project.</p>
+      <a href="course.html?id=ai-beginners" class="course-btn">View Details</a>
+    </div>
+
+    <!-- Digital Marketing - SEO for Techies -->
+    <div class="course-card">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.ZfCzy1n6ojby6PhW7ZmX4QHaE7?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Digital Marketing - SEO for Techies">
+      <h3>Digital Marketing - SEO for Techies</h3>
+      <p>Learn SEO strategies and optimize websites to rank higher.</p>
+      <a href="course.html?id=Digital%20Marketing%20-%20SEO%20for%20Techies" class="course-btn">View Details</a>
+    </div>
+
+    <!-- Foundation of ML -->
+    <div class="course-card">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.EZeP9vSGOADD1MSdiDctcgHaE7?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Foundation of ML">
+      <h3>Foundation of ML</h3>
+      <p>Learn the basics of machine learning and build ML models.</p>
+      <a href="course.html?id=Foundation%20of%20ML" class="course-btn">View Details</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Your Company | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Details | Elexplaza LMS</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: #f9f6ff;
+      color: #333;
+    }
+    .hero {
+      width: 100%;
+      height: 300px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+    }
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+    }
+    .hero h1 {
+      position: relative;
+      margin: 0 0 30px 40px;
+      color: #fff;
+      font-size: 2.8rem;
+      font-weight: 700;
+      z-index: 2;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+    }
+    .content {
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+    h2 {
+      color: #6a0dad;
+      margin-top: 40px;
+      font-size: 1.6rem;
+      border-left: 5px solid #6a0dad;
+      padding-left: 10px;
+    }
+    p { font-size: 1.05rem; line-height: 1.6; }
+    ul { margin: 15px 0; padding-left: 20px; }
+    ul li { margin-bottom: 10px; font-size: 1rem; }
+    .mentor-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 15px 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .mentor-card h3 { margin: 0 0 10px; color: #444; }
+    .btn-register {
+      display: block;
+      width: fit-content;
+      margin: 40px auto;
+      padding: 16px 40px;
+      background: #6a0dad;
+      color: white;
+      font-weight: bold;
+      font-size: 1.2rem;
+      border-radius: 14px;
+      text-decoration: none;
+      text-align: center;
+      transition: 0.3s;
+    }
+    .btn-register:hover { background: #4b067b; }
+  </style>
+</head>
+<body>
+
+  <div class="hero" id="hero">
+    <div class="overlay"></div>
+    <h1 id="courseTitle">Course Title</h1>
+  </div>
+
+  <div class="content">
+    <h2>About this course</h2>
+    <p id="courseDescription"></p>
+
+    <h2>What you’ll learn</h2>
+    <ul id="courseTopics"></ul>
+
+    <h2>Tech Stack</h2>
+    <ul id="courseTech"></ul>
+
+    <h2>Products Required</h2>
+    <ul id="courseProducts"></ul>
+
+    <h2>Mentor(s)</h2>
+    <div id="courseMentors"></div>
+
+    <a id="registerBtn" class="btn-register" target="_blank">📲 Join this Course via WhatsApp</a>
+  </div>
+
+<script>
+  const courses = {
+    "Frontend Development": {
+      title: "Frontend Development",
+      image: "https://miro.medium.com/v2/resize:fit:1192/1*tcyIYRA_lF-A1AqZz-lm5A.png",
+      description: "Learn how to do Frontend for your Websites and applications using basic programming language.Start to build your first Website using Frontend.",
+      topics: ["HTML Basics"," CSS Styling","Advanced CSS","JavaScript Fundamentals","JavaScript in Action","Mini Frontend Frameworks"],
+      Outcome: ["Build and style websites","Use JavaScript for interactivity","Create full responsive portfolio"],
+      products: ["Computer/Laptop","VS code"],
+      mentors: [{ name: "Abilesha B", role: "Frontend developer" },{ name: "Subasree", role: "Frontend developer" }],
+      whatsappText: "Hi Elexplaza, I want to register for the *Frontend Development* course."
+    },
+    "ai-beginners": {
+      title: "AI for Beginners",
+      image: "https://tse4.mm.bing.net/th/id/OIP.NJfcKJOqt57JhfrvBHbHzwHaEP?w=620&h=355&rs=1&pid=ImgDetMain&o=7&rm=3",
+      description: "Understand AI to the core and make your first project on AI",
+      topics: ["Intro to AI","AI Fundamentals","AI Applications & Tools","Core AI Concepts","Ethics & Future"],
+      Outcome: ["Research + present AI use in your chosen field","Build a simple chatbot"],
+      products: ["Laptop/PC with Python","Google Colab","AI models"],
+      mentors: [{ name: "Abilesha B", role: "AI Researcher" }],
+      whatsappText: "Hi Elexplaza, I want to register for the *AI for Beginners* course."
+    },
+    "Digital Marketing - SEO for Techies": {
+      title: "Digital Marketing - SEO for Techies",
+      image: "https://tse1.mm.bing.net/th/id/OIP.ZfCzy1n6ojby6PhW7ZmX4QHaE7?rs=1&pid=ImgDetMain&o=7&rm=3",
+      description: "Learn SEO in digital marketing and improve your website's rankings.",
+      topics: ["SEO Basics","Technical SEO","SEO Tools & Analytics","SEO Project"],
+      Outcome: ["Understand SEO concepts","Apply technical SEO","Use Google tools","Optimize real websites"],
+      mentors: [{ name: "Abilesha B", role: "SEO Analyst" }],
+      whatsappText: "Hi Elexplaza, I want to register for the *Digital Marketing - SEO for Techies* course."
+    },
+    "Foundation of ML": {
+      title: "Foundation of ML",
+      image: "https://tse2.mm.bing.net/th/id/OIP.EZeP9vSGOADD1MSdiDctcgHaE7?rs=1&pid=ImgDetMain&o=7&rm=3",
+      description: "Dive into AWS, Azure & cloud solutions for real projects.",
+      topics: ["Intro to ML","Data Handling","ML Algorithms (Basics)","ML Algorithms (Intermediate)","Model Evaluation"],
+      tech: ["ML","Alogrithms","Libraries"],
+      products: ["Laptop/PC","Internet connection"],
+      mentors: [{ name: "Abilesha B", role: "ML Researcher" }],
+      whatsappText: "Hi Elexplaza, I want to register for the *Foundation of ML* course."
+    }
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const courseId = params.get("id");
+  const course = courses[courseId];
+
+  if (course) {
+    document.getElementById("hero").style.backgroundImage = `url('${course.image}')`;
+    document.getElementById("courseTitle").textContent = course.title;
+    document.getElementById("courseDescription").textContent = course.description;
+    document.getElementById("courseTopics").innerHTML = course.topics.map(step => `<li>${step}</li>`).join("");
+
+    // ✅ FIX: Show Outcome if present, otherwise Tech
+    if (course.Outcome) {
+      document.getElementById("courseTech").innerHTML = course.Outcome.map(o => `<li>${o}</li>`).join("");
+    } else if (course.tech) {
+      document.getElementById("courseTech").innerHTML = course.tech.map(t => `<li>${t}</li>`).join("");
+    } else {
+      document.getElementById("courseTech").innerHTML = "<li>No extra details available</li>";
+    }
+
+    document.getElementById("courseProducts").innerHTML = (course.products || []).map(p => `<li>${p}</li>`).join("");
+    document.getElementById("courseMentors").innerHTML = course.mentors.map(m => `<div class="mentor-card"><h3>${m.name}</h3><p>${m.role}</p></div>`).join("");
+    document.getElementById("registerBtn").href = `https://wa.me/917448558789?text=${encodeURIComponent(course.whatsappText)}`;
+  } else {
+    document.querySelector(".content").innerHTML = "<h2>Course not found.</h2>";
+  }
+</script>
+
+</body>
+</html>

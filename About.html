@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Elexplaza</title>
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css"/>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fafafa;
+    }
+
+    h1 {
+      text-align: center;
+      color: #6a0dad;
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+    }
+
+    .swiper {
+      width: 100%;
+      padding-top: 60px;
+      padding-bottom: 60px;
+    }
+
+    .swiper-slide {
+      background: #fff;
+      border-radius: 20px;
+      text-align: center;
+      width: 300px;
+      height: 400px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      transition: transform 0.4s ease;
+      overflow: hidden;
+    }
+
+    .swiper-slide img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+    }
+
+    .card-text {
+      padding: 20px;
+    }
+
+    .card-text h3 {
+      color: #6a0dad;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .card-text p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .swiper-pagination-bullets {
+      bottom: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .swiper-slide {
+        width: 85%;
+        height: auto;
+      }
+      .swiper-slide img {
+        height: 200px;
+      }
+      .card-text p {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ABOUT US SECTION -->
+  <section id="about" style="background: linear-gradient(to bottom right, #f5f0ff, #e3d4ff); padding: 60px 20px;">
+    <h1>About Elexplaza</h1>
+
+    <div class="swiper mySwiper">
+      <div class="swiper-wrapper">
+
+        <!-- Slide 1 -->
+        <div class="swiper-slide">
+          <img src="https://img.freepik.com/premium-photo/group-young-people-working-electronics_662214-456533.jpg" alt="Who We Are"/>
+          <div class="card-text">
+            <h3>Who We Are</h3>
+            <p>Your one-stop shop for sensors, components, and DIY innovation kits for creators.</p>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="swiper-slide">
+          <img src="https://th.bing.com/th/id/R.b476819250e8e0265801421e10e72423?rik=BRwQPEu%2fnSf9Rg&riu=http%3a%2f%2fheavenlightelectronic.com%2fwp-content%2fuploads%2f2024%2f12%2fdepositphotos_116294674-Circuits-creation-with-electronic-components.webp&ehk=wJnVBPCEdUKpmCQCL4F2DOKhCn1Y6Wh9O1PWxfYeel0%3d&risl=&pid=ImgRaw&r=0" alt="Our Vision"/>
+          <div class="card-text">
+            <h3>Our Vision</h3>
+            <p>Helping every techie transform ideas into working electronics projects with ease.</p>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="swiper-slide">
+          <img src="https://tse3.mm.bing.net/th/id/OIP.50hXVvwNBmVPkBUcDJiVMAHaE7?rs=1&pid=ImgDetMain&o=7&rm=3" alt="How We Work"/>
+          <div class="card-text">
+            <h3>How We Work</h3>
+            <p>Browse → Cart → AI Ideas → 24hr Delivery. Designed for quick creativity.</p>
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="swiper-slide">
+          <img src="https://t4.ftcdn.net/jpg/05/04/94/07/360_F_504940767_qmsHiPdtqFGdDLh8KPZkewd5BufvV56G.jpg" alt="Why Us?"/>
+          <div class="card-text">
+            <h3>Why Us?</h3>
+            <p>Because we go beyond components – we offer full project inspiration with every order.</p>
+          </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="swiper-slide">
+          <img src="https://img.freepik.com/premium-photo/goal-setting-towards-planning-future-silhouettes-group-businessmen-holding-target-boards-with-flags-planted-mountain-concept-clear-planning-process-teamwork_1028938-187120.jpg" alt="Our Goal"/>
+          <div class="card-text">
+            <h3>Our Goal</h3>
+            <p>To power every student's journey from "what to build" to "I built this".</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Pagination bullets -->
+      <div class="swiper-pagination"></div>
+    </div>
+  </section>
+
+  <!-- Swiper JS -->
+  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+  <script>
+    const swiper = new Swiper(".mySwiper", {
+      effect: "coverflow",
+      grabCursor: true,
+      centeredSlides: true,
+      loop: true,
+      speed: 800, // smoother transitions
+      autoplay: {
+        delay: 2500,
+        disableOnInteraction: false,
+      },
+      coverflowEffect: {
+        rotate: 0,
+        stretch: -100,
+        depth: 200,
+        modifier: 1,
+        slideShadows: true,
+      },
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+      breakpoints: {
+        0: { 
+          slidesPerView: 1.1, 
+          spaceBetween: 10 
+        },
+        768: { 
+          slidesPerView: 2, 
+          spaceBetween: 30 
+        },
+        1024: { 
+          slidesPerView: 3, 
+          spaceBetween: 40 
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

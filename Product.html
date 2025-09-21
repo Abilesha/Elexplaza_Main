@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Elexplaza — Products</title>
+<style>
+  :root{
+    --purple:#6a0dad;
+    --purple-2:#7a4fff;
+    --muted:#666;
+    --bg: linear-gradient(135deg,#f5f0ff,#e8dbff);
+    --card-shadow: 0 8px 26px rgba(106,13,173,0.08);
+    --glass: rgba(255,255,255,0.9);
+  }
+  *{box-sizing:border-box}
+  body{
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial;
+    margin:0;
+    background:var(--bg);
+    color:#231942;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* Header */
+  header.top {
+    display:flex;
+    gap:16px;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px;
+    max-width:1200px;
+    margin:18px auto 0;
+  }
+  .brand {
+    display:flex;gap:12px;align-items:center;
+  }
+  .brand h1{
+    margin:0;
+    font-size:clamp(1rem,1.6vw,1.25rem);
+    color:var(--purple);
+  }
+
+  .controls {
+    display:flex;
+    gap:12px;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  input#searchBar{
+    width:320px; max-width:40vw;
+    padding:10px 14px;border-radius:12px;border:1px solid rgba(122,79,255,0.25);
+    outline:none;background:#fff;box-shadow:var(--card-shadow);
+  }
+  select#sortSelect, select#categorySelect{
+    padding:10px 12px;border-radius:10px;border:1px solid rgba(0,0,0,0.08);
+    background:#fff;
+  }
+
+  .layout {
+    max-width:1200px;
+    margin:20px auto;
+    display:grid;
+    grid-template-columns: 260px 1fr;
+    gap:24px;
+    padding:0 20px 60px;
+  }
+
+  /* sidebar filters */
+  .sidebar {
+    background:var(--glass);
+    padding:18px;
+    border-radius:14px;
+    box-shadow:var(--card-shadow);
+    position:sticky; top:20px; height:fit-content;
+  }
+  .sidebar h3{ margin:0 0 12px; color:var(--purple) }
+  .categories-list { display:flex;flex-direction:column; gap:8px }
+  .cat-btn {
+    padding:10px 12px;border-radius:10px;border:1px solid rgba(106,13,173,0.06);
+    background:white; cursor:pointer; text-align:left;
+  }
+  .cat-btn.active { background: linear-gradient(90deg,var(--purple),var(--purple-2)); color:#fff; box-shadow:0 8px 20px rgba(122,79,255,0.12) }
+
+  /* product grid */
+  .product-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap:20px;
+  }
+
+  .card {
+    background:white;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:var(--card-shadow);
+    display:flex; flex-direction:column;
+    transition:transform .22s ease, box-shadow .22s ease;
+  }
+  .card:hover{ transform:translateY(-8px); box-shadow:0 18px 40px rgba(34,10,60,0.12) }
+  .card .media {
+    height:200px; display:flex; align-items:center; justify-content:center; background:#f6f4fb;
+  }
+  .card .media img{ width:100%; max-width:85%; max-height:180px; object-fit:contain; }
+  .card .body{ padding:16px; display:flex; flex-direction:column; gap:8px; flex:1 }
+  .badge { font-size:12px; color:var(--purple); font-weight:700; text-transform:uppercase; letter-spacing:0.6px }
+  .title { font-weight:700; font-size:1rem; color:#222; cursor:pointer }
+  .price { color:var(--purple-2); font-weight:800; font-size:1.05rem }
+  .card .actions { display:flex; gap:10px; margin-top:auto }
+  .btn {
+    flex:1; padding:10px 12px; border-radius:10px; border:none; cursor:pointer; color:#fff; font-weight:700;
+  }
+  .btn-buy { background: linear-gradient(90deg,var(--purple-2),#8e44ad) }
+  .btn-cart { background: var(--purple) }
+
+  .view-link { display:inline-block; padding:8px 10px; border-radius:8px; font-weight:600; color:var(--purple); text-decoration:none; border:1px solid rgba(106,13,173,0.08) }
+
+  /* top info row */
+  .top-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; gap:12px }
+  .top-row .count { color:var(--muted) }
+
+  /* cart sidebar */
+  .cart-toggle {
+    position:fixed; right:22px; bottom:22px; background:var(--purple); color:white; border:none;
+    padding:14px 18px; border-radius:999px; box-shadow:0 10px 30px rgba(106,13,173,0.18); cursor:pointer; z-index:1200;
+  }
+
+  .cart-sidebar {
+    position:fixed; top:0; right:-420px; width:380px; height:100vh; background:white; box-shadow:-10px 0 40px rgba(0,0,0,0.12);
+    padding:20px; transition:right .32s ease; z-index:1300; display:flex; flex-direction:column;
+  }
+  .cart-sidebar.active { right:0 }
+  .cart-sidebar h3{ margin:0 0 10px; color:var(--purple) }
+  .cart-list { flex:1; overflow:auto; margin-top:8px }
+  .cart-item { display:flex; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid #f0edf7 }
+  .cart-item img{ width:52px; height:52px; object-fit:contain; border-radius:8px; background:#faf8ff; padding:6px }
+  .cart-item .meta { flex:1 }
+  .qty { display:inline-flex; gap:6px; align-items:center; margin-top:6px }
+  .qty button { padding:6px 8px; border-radius:8px; border:1px solid rgba(0,0,0,0.06); background:#fff; cursor:pointer }
+
+  .cart-footer { margin-top:12px }
+  .total { font-weight:800; font-size:1.1rem }
+  .checkout { margin-top:12px; background:var(--purple); color:white; padding:12px; border:none; width:100%; border-radius:12px; cursor:pointer; font-weight:800 }
+
+  /* responsive improvements */
+  @media (max-width:1200px){
+    header.top{ max-width:94%; }
+    .layout{ max-width:94%; }
+  }
+
+  @media (max-width:980px){
+    .layout{ grid-template-columns: 1fr; }
+    .sidebar{ order:2; position:static; width:100%; }
+    main{ order:1; }
+    .card .media{ height:180px; }
+    .cart-sidebar{ width:320px; right:-320px; }
+  }
+
+  /* mobile / small devices */
+  @media (max-width:720px){
+    header.top{
+      flex-direction:column;
+      align-items:flex-start;
+      gap:12px;
+      padding:14px;
+    }
+    .brand{ width:100%; }
+    .controls{
+      width:100%;
+      justify-content:space-between;
+      gap:8px;
+    }
+    /* make inputs and selects fluid on small screens */
+    input#searchBar{ width:100%; max-width:none; }
+    select#categorySelect, select#sortSelect{ width:auto; min-width:0; flex: 1 1 45%; }
+    /* stack actions inside cards to be comfortable on narrow screens */
+    .card .actions{ flex-direction:row; gap:8px; }
+    .card .media{ height:140px; }
+    .card .media img{ max-height:120px; }
+
+    /* cart sidebar becomes full-screen panel */
+    .cart-sidebar{
+      width:100%;
+      right:-100%;
+      max-width:100vw;
+      box-shadow: none;
+    }
+    .cart-sidebar.active{ right:0; box-shadow:0 0 30px rgba(0,0,0,0.12); }
+
+    /* cart toggle smaller and not blocking content */
+    .cart-toggle{ right:14px; bottom:14px; padding:10px 12px; }
+
+    /* improve spacing for sidebar filters */
+    .sidebar { padding:14px; border-radius:12px; }
+  }
+
+  /* very small screens */
+  @media (max-width:420px){
+    input#searchBar{ padding:8px 10px; font-size:14px; }
+    .brand h1{ font-size:1rem; }
+    .card .body{ padding:12px; }
+    .view-link{ padding:6px 8px; font-size:13px; }
+  }
+
+  /* small visual tweaks to avoid overflow from long product names/buttons */
+  .title, .badge { word-break:break-word; }
+  .controls > * { min-width:0; }
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <img src="assests/logo.png" alt="logo" style="height:46px;">
+    <div>
+      <h1>Elexplaza Products</h1>
+      <div style="font-size:12px;color:var(--muted)">Electronics components & kits — shop by category</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <input id="searchBar" placeholder="Search products, e.g. ESP32, MPU6050..." />
+    <select id="categorySelect" aria-label="Category select"></select>
+    <select id="sortSelect" aria-label="Sort select">
+      <option value="relevance">Sort: Relevance</option>
+      <option value="price-asc">Price low → high</option>
+      <option value="price-desc">Price high → low</option>
+      <option value="name-asc">Name A → Z</option>
+    </select>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h3>Categories</h3>
+    <div class="categories-list" id="categoriesList"></div>
+
+    <h3 style="margin-top:18px">Filters</h3>
+    <div style="font-size:13px;color:var(--muted); margin-bottom:8px">Price range (₹)</div>
+    <div style="display:flex; gap:6px; width:100%; box-sizing:border-box;">
+  <input id="minPrice" type="number" placeholder="Min" 
+    style="flex:1; padding:8px; border-radius:8px; border:1px solid #eee; box-sizing:border-box; min-width:0;">
+  <input id="maxPrice" type="number" placeholder="Max" 
+    style="flex:1; padding:8px; border-radius:8px; border:1px solid #eee; box-sizing:border-box; min-width:0;">
+</div>
+
+    <div style="margin-top:12px; display:flex; gap:8px">
+      <button id="applyFilter" class="cat-btn" style="flex:1">Apply</button>
+      <button id="resetFilter" class="cat-btn" style="flex:1">Reset</button>
+    </div>
+  </aside>
+
+  <!-- MAIN GRID -->
+  <main>
+    <div class="top-row">
+      <div><strong id="showingCount">Showing</strong></div>
+      <div class="count" id="activeFilters"></div>
+    </div>
+
+    <section class="product-grid" id="productsContainer"></section>
+  </main>
+
+</div>
+
+<!-- Cart toggle -->
+<button class="cart-toggle" id="openCartBtn">🛒 Cart (<span id="cartCount">0</span>)</button>
+
+<!-- Cart sidebar -->
+<aside class="cart-sidebar" id="cartSidebar" aria-hidden="true">
+  <h3>Your Cart</h3>
+  <div class="cart-list" id="cartList"></div>
+  <div class="cart-footer">
+    <div class="total" id="cartTotal">Total: ₹0</div>
+    <button id="checkoutBtn" class="checkout">Buy All via WhatsApp</button>
+    <button id="closeCartBtn" style="margin-top:10px;background:#eee;color:#222;padding:10px;border-radius:10px;border:none;cursor:pointer">Close</button>
+  </div>
+</aside>
+
+<script>
+/* -------------------------
+   PRODUCTS DATA (UNCHANGED)
+   ------------------------- */
+const products = [
+    { id: 1, name: "esp wroom 32 dev module 30 pin ", price: 499, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYd6mB2UQyz-e8KKLqWNDM1a229M3hjZFThRGiCD6NO5WFuO96H3tvd9A_4ALYM4TerV4&usqp=CAU", category: "Microcontrollers" },
+    { id: 2, name: "Arduino UNO DIP", price: 799, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU2MQcU490To7FEpr6zAkAQWfwJ5YdpOcBNA&s", category: "Microcontrollers" },
+    { id: 3, name: "arduino USB A TO B", price: 80, image: "https://res.cloudinary.com/rsc/image/upload/b_rgb:FFFFFF,c_pad,dpr_1.0,f_auto,q_auto,w_700/c_pad,w_700/Y2527123-01", category: "Microcontrollers"},
+    { id: 4, name: "esp 32 cam ", price: 650, image: "https://docs.sunfounder.com/projects/galaxy-rvr/en/latest/_images/esp32_cam.png", category: "Microcontrollers" },
+    { id: 5, name: "FTDI programmer", price: 259, image: "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTMYY_kNc08tSll088XrkhgzC5kS3Fv5iAq9GFGkOTPktI_7ALKRhx2fuG2ZP8b9uvgCBMd_-qG5gFE-fKm9YBAfp-oZkcDyUbdAsm_E5sQ4z-bv1Zuh58V", category: "Microcontrollers" },
+    { id: 6, name: " ESP32 DevKit V1 (38-pin)", price: 595, image: "https://robu.in/wp-content/uploads/2021/12/1PCS-ESP32-Development-Board-WiFi-Bluetooth-Ultra-Low-Power-Consumption-Dual-Core-ESP-32-ESP-32S.jpg", category: "Microcontrollers"},
+    { id: 7, name: "Arduino NANO", price: 299, image: "https://www.tekparts.in/wp-content/uploads/2019/10/ARDUINO-NANO-1.jpg", category: "Microcontrollers" },
+    { id: 8, name: "ESP32 S3  devkitC-1 ", price: 1750, image: "https://www.voltaat.com/cdn/shop/files/es-esp32-s3-devkitc-1-n16r8-1129927973.webp?v=1739385459", category: "Microcontrollers" },
+    { id: 9, name: "raspberry pi  4 8Gb ram", price: 0, image: "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTc5vz5TFL18JSZ33FZYvPmA7PIPwohpvxOVe1ULbjxTzmd7xTBYx_hjEqVB83BqI4Gf12ganIvqMg0DUpvorjzh5j487SI63KKviUTBCEMhtIR-02lH3yTBw", category: "Microcontrollers" },
+    { id: 10, name: "raspberry pi 4 4gb", price: 0, image: "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSaHdIIi0nriTN36EN4UUrFYN1Yw0Qkuqnt51g6yL0WJyj5vUkej5ZsrAGgrgxzkYNgfZxZIJqNXYo9i5mwQrvvlT5VxRwGbDsRwyCFG0Uwvkj_0tfLVtnZOg", category: "Microcontrollers"},
+    { id: 11, name:"raspberry pi zero ", price:0, image:"https://robocraze.com/cdn/shop/files/Raspberry_Pi_Zero.png?v=1743772834&width=493", category: "Microcontrollers" },
+    { id: 12, name: "MPU 6050", price: 250, image: "https://5.imimg.com/data5/NN/GO/MY-9380557/mpu-6050-gyro-sensor-module.jpg", category: "Sensors" },
+    { id: 13, name: "MAX30100", price: 320, image: "https://sunelectronics.co.in/wp-content/uploads/2023/10/max30100.jpg", category: "Sensors" },
+    { id: 14, name: "EMG Muscle sensor V3", price: 1875, image: "https://robu.in/wp-content/uploads/2019/02/Advancer-Technologies-EMG-Muscle-Sensor-V3.0-With-Cable-And-Electrodes-2.jpg", category: "Sensors"},
+    { id: 15, name: "GPS module NEO-6M", price: 565, image: "https://lastminuteengineers.com/wp-content/uploads/featuredimages/Tutorial-for-Interfacing-NEO-6M-GPS-Module-with-Arduino.webp", category: "Sensors" },
+    { id: 17, name: "GSM module SIM800L", price: 380, image: "https://www.electronics-lab.com/wp-content/uploads/2019/08/SIM800L__05565.1467062281.1280.1280.jpg", category: "Sensors"},
+    { id: 18, name: "Push button module", price: 75, image: "https://makerbazar.in/cdn/shop/products/MicroSwithModule-2.webp?v=1672649314", category: "Sensors" },
+    { id: 19, name: "TTP223B(Capacitive touch module)", price: 49, image: "https://www.flyrobo.in/image/cache/wp/gj/ttp223b-capacitive-touch-key-sensor-module/ttp223b-capacitive-touch-key-sensor-module1-550x550.webp", category: "Sensors" },
+    { id: 21, name: "AD8232 ECG module", price: 750, image: "https://m.media-amazon.com/images/I/51pRSDzKeDL.jpg", category: "Sensors"},
+    { id: 22, name:"Buzzer Module", price: 145, image:"https://m.media-amazon.com/images/I/41ZV1VhmcUL.jpg", category: "Sensors" },
+    { id: 23, name: "Coin vibrator", price: 50, image: "https://m.media-amazon.com/images/I/51sGUwI4bKL._AC_UF1000,1000_QL80_.jpg", category: "Sensors"},
+    { id: 24, name:"Powerbank module/5v charging module", price: 80, image:"https://stemvolt.in/wp-content/uploads/2025/03/5V-Power-Bank-Charging-Circuit-Module-1.png", category: "Sensors" },
+    { id: 25, name:"Breadboard mini", price: 75, image:"https://robu.in/wp-content/uploads/2017/08/colourfulminibreadboard-white.jpg", category: "Wires and boards" },
+    { id: 26, name: "Jumper wires", price: 40, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXCtMkccGoq0exjvZkBU_qLQnfZFKYj2Lo-w&s", category: "Wires and boards"},
+    { id: 27, name:"HandHeld Buffing Machine", price: 0, image:"https://cdn.mscdirect.com/global/images/ProductImages/1343949-21.jpg", category: "Power tools" },
+    { id: 28, name:"RFID Module(RC522)", price: 180, image:"https://www.engineersgarage.com/wp-content/uploads/2021/12/P25-01.jpg", category: "Sensors" },
+    { id: 29, name: "Relay Module(5V,SINGLE CHANNEL)", price: 90, image: "https://adiy.in/wp-content/uploads/2022/04/A85128_1-CHANNEL-RELAY-BOARD-WITHOUT-OPTO-5V.jpg", category: "Sensors"},
+    { id: 30, name:"max30102", price: 450, image:"https://hdelectronicseg.com/wp-content/uploads/2023/10/pulse-oximeter-spo2-medical-sensor-max30102_1024x1024_c5f54124-619d-4bfe-9855-dbd5f2fd819a_470x.webp", category: "Sensors" },
+    { id: 31, name:"IR sensor ", price: 75, image:"https://compoindia.com/wp-content/uploads/2021/06/ir.jpg", category: "Sensors" },
+    { id: 32, name: "I2C module", price: 150, image: "https://electricalbro.in/wp-content/uploads/2024/11/I2C-Serial-Interface-Board-Module.jpg", category: "Sensors"},
+    { id: 33, name:"FTDI programmer", price: 350, image:"https://cdn-learn.adafruit.com/guides/images/000/000/194/medium800/284-03.jpg", category: "Sensors" }
+];
+
+/* -------------------------
+   UTIL / STATE
+   ------------------------- */
+const urlParams = new URLSearchParams(window.location.search);
+const selectedCategoryFromURL = urlParams.get("category");
+let cart = JSON.parse(localStorage.getItem("elex_cart") || "[]");
+
+const productsContainer = document.getElementById("productsContainer");
+const searchBar = document.getElementById("searchBar");
+const categorySelect = document.getElementById("categorySelect");
+const categoriesList = document.getElementById("categoriesList");
+const sortSelect = document.getElementById("sortSelect");
+const showingCount = document.getElementById("showingCount");
+const activeFilters = document.getElementById("activeFilters");
+
+const openCartBtn = document.getElementById("openCartBtn");
+const cartSidebar = document.getElementById("cartSidebar");
+const cartList = document.getElementById("cartList");
+const cartTotal = document.getElementById("cartTotal");
+const cartCount = document.getElementById("cartCount");
+const checkoutBtn = document.getElementById("checkoutBtn");
+const closeCartBtn = document.getElementById("closeCartBtn");
+
+let filters = { category: selectedCategoryFromURL || "All", minPrice:null, maxPrice:null };
+
+/* -------------------------
+   INIT UI: categories
+   ------------------------- */
+function uniqueCategories(){
+  const set = new Set(products.map(p => p.category));
+  return ["All", ...Array.from(set)];
+}
+function initCategories(){
+  const cats = uniqueCategories();
+  // select dropdown
+  categorySelect.innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join("");
+  if(filters.category) categorySelect.value = filters.category;
+  // sidebar buttons
+  categoriesList.innerHTML = cats.map(c => `<button class="cat-btn ${c===filters.category ? 'active':''}" data-cat="${c}">${c}</button>`).join("");
+  document.querySelectorAll('.cat-btn').forEach(b=>{
+    b.addEventListener('click',()=> {
+      filters.category = b.dataset.cat;
+      categorySelect.value = filters.category;
+      document.querySelectorAll('.cat-btn').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      render();
+    });
+  });
+}
+initCategories();
+
+/* -------------------------
+   RENDER PRODUCTS
+   ------------------------- */
+function applyFilters(list){
+  let out = list.slice();
+  // category
+  if(filters.category && filters.category !== "All"){
+    out = out.filter(p => p.category === filters.category);
+  }
+  // price
+  if(filters.minPrice) out = out.filter(p => p.price >= +filters.minPrice);
+  if(filters.maxPrice) out = out.filter(p => (p.price <= +filters.maxPrice || p.price===0)); // 0 means no price shown - include
+  // search
+  const q = searchBar.value.trim().toLowerCase();
+  if(q){
+    out = out.filter(p => p.name.toLowerCase().includes(q));
+  }
+  // sort
+  const sort = sortSelect.value;
+  if(sort === "price-asc") out.sort((a,b)=> (a.price||0)-(b.price||0));
+  if(sort === "price-desc") out.sort((a,b)=> (b.price||0)-(a.price||0));
+  if(sort === "name-asc") out.sort((a,b)=> a.name.localeCompare(b.name));
+  return out;
+}
+
+function render(){
+  const filtered = applyFilters(products);
+  productsContainer.innerHTML = "";
+  if(filtered.length === 0){
+    productsContainer.innerHTML = `<div style="grid-column:1/-1;padding:30px;background:white;border-radius:12px;text-align:center">No products found.</div>`;
+  } else {
+    filtered.forEach(p => productsContainer.appendChild(productCard(p)));
+  }
+  showingCount.innerText = `Showing ${filtered.length} products`;
+  activeFilters.innerText = filters.category && filters.category !== "All" ? `Category: ${filters.category}` : "";
+}
+
+/* build product card element */
+function productCard(p){
+  const card = document.createElement("article");
+  card.className = "card";
+  card.innerHTML = `
+    <div class="media"><img loading="lazy" src="${p.image}" alt="${escapeHtml(p.name)}"></div>
+    <div class="body">
+      <div class="badge">${escapeHtml(p.category)}</div>
+      <div class="title">${escapeHtml(p.name)}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="price">${p.price>0 ? '₹'+p.price : 'Contact'}</div>
+        <a class="view-link" href="product.html?id=${p.id}">View</a>
+      </div>
+      <div class="actions">
+        <button class="btn btn-buy" data-id="${p.id}">Buy Now</button>
+        <button class="btn btn-cart" data-id="${p.id}">Add to Cart</button>
+      </div>
+    </div>
+  `;
+  // open details when clicking image/title area
+  card.querySelector('.media').addEventListener('click', ()=> window.location.href = `product.html?id=${p.id}`);
+  card.querySelector('.title').addEventListener('click', ()=> window.location.href = `product.html?id=${p.id}`);
+  // buttons
+  card.querySelector('.btn-buy').addEventListener('click', (e)=>{
+    e.stopPropagation();
+    buyNow(p.id);
+  });
+  card.querySelector('.btn-cart').addEventListener('click', (e)=>{
+    e.stopPropagation();
+    addToCart(p.id);
+  });
+  return card;
+}
+
+/* -------------------------
+   CART LOGIC (localStorage)
+   ------------------------- */
+function saveCart(){ localStorage.setItem('elex_cart', JSON.stringify(cart)); updateCartUI(); }
+function addToCart(productId, qty=1){
+  const p = products.find(x=>x.id===productId);
+  if(!p) return;
+  const existing = cart.find(c=>c.id===productId);
+  if(existing) existing.quantity += qty;
+  else cart.push({ id:p.id, name:p.name, price:p.price, image:p.image, quantity: qty, category:p.category });
+  saveCart();
+  showToast(`${p.name} added to cart`);
+}
+function removeFromCart(productId){
+  cart = cart.filter(i=>i.id !== productId);
+  saveCart();
+}
+function changeQty(productId, delta){
+  const it = cart.find(c=>c.id===productId);
+  if(!it) return;
+  it.quantity = Math.max(1, it.quantity + delta);
+  saveCart();
+}
+function updateCartUI(){
+  cartList.innerHTML = "";
+  if(cart.length===0){ cartList.innerHTML = `<div style="padding:12px;color:var(--muted)">Your cart is empty.</div>`; cartTotal.innerText = 'Total: ₹0'; cartCount.innerText = '0'; return; }
+  let total=0;
+  cart.forEach(item=>{
+    const div = document.createElement('div');
+    div.className = 'cart-item';
+    div.innerHTML = `
+      <img src="${item.image}" alt="${escapeHtml(item.name)}">
+      <div class="meta">
+        <div style="font-weight:700">${escapeHtml(item.name)}</div>
+        <div style="font-size:13px;color:var(--muted);">₹${item.price} × ${item.quantity}</div>
+        <div class="qty">
+          <button data-action="minus" data-id="${item.id}">−</button>
+          <div style="padding:0 8px">${item.quantity}</div>
+          <button data-action="plus" data-id="${item.id}">+</button>
+          <button data-action="remove" data-id="${item.id}" style="margin-left:10px;background:#f6f6f6;padding:6px;border-radius:8px;border:1px solid #eee;cursor:pointer">Remove</button>
+        </div>
+      </div>
+    `;
+    cartList.appendChild(div);
+    total += (item.price || 0) * item.quantity;
+  });
+  cartTotal.innerText = `Total: ₹${total}`;
+  cartCount.innerText = `${cart.reduce((s,i)=>s+i.quantity,0)}`;
+
+  // attach qty handlers
+  cartList.querySelectorAll('button[data-action]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = +btn.dataset.id;
+      const action = btn.dataset.action;
+      if(action === 'plus') changeQty(id, 1);
+      if(action === 'minus') changeQty(id, -1);
+      if(action === 'remove') removeFromCart(id);
+    });
+  });
+}
+
+/* BUY ALL -> WhatsApp */
+checkoutBtn.addEventListener('click', ()=>{
+  if(cart.length===0){ alert("Cart is empty."); return; }
+  let total=0;
+  let msg = "Hello! I want to order the following products from Elexplaza:%0A%0A";
+  cart.forEach(item=>{
+    msg += `- ${item.name} x${item.quantity} = ₹${(item.price||0)*item.quantity}%0A`;
+    total += (item.price||0)*item.quantity;
+  });
+  msg += `%0ATotal: ₹${total}%0A%0APlease confirm the order and delivery details.`;
+  const url = `https://wa.me/917448558789?text=${msg}`;
+  window.open(url, '_blank');
+});
+
+/* open/close cart */
+openCartBtn.addEventListener('click', ()=> cartSidebar.classList.add('active'));
+closeCartBtn.addEventListener('click', ()=> cartSidebar.classList.remove('active'));
+
+/* BUY NOW single product */
+function buyNow(id){
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  const msg = encodeURIComponent(`Hello! I want to buy: ${p.name} (₹${p.price}). Please confirm availability & delivery.`);
+  window.open(`https://wa.me/917448558789?text=${msg}`,'_blank');
+}
+
+/* small toast */
+function showToast(text){
+  const t = document.createElement('div');
+  t.textContent = text;
+  t.style.position='fixed'; t.style.left='50%'; t.style.transform='translateX(-50%)';
+  t.style.bottom='90px'; t.style.background='rgba(0,0,0,0.8)'; t.style.color='white';
+  t.style.padding='10px 16px'; t.style.borderRadius='10px'; t.style.zIndex=9999;
+  document.body.appendChild(t);
+  setTimeout(()=> t.style.opacity='0',1800);
+  setTimeout(()=> t.remove(),2300);
+}
+
+/* helpers */
+function escapeHtml(s){ return s ? s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') : s; }
+
+/* -------------------------
+   UI EVENT BINDINGS
+   ------------------------- */
+searchBar.addEventListener('input', ()=> render());
+sortSelect.addEventListener('change', ()=> render());
+categorySelect.addEventListener('change', (e)=> { filters.category = e.target.value; document.querySelectorAll('.cat-btn').forEach(x=>x.classList.remove('active')); const b=document.querySelector(`.cat-btn[data-cat="${filters.category}"]`); if(b) b.classList.add('active'); render(); });
+
+document.getElementById('applyFilter').addEventListener('click', ()=>{
+  const min = document.getElementById('minPrice').value;
+  const max = document.getElementById('maxPrice').value;
+  filters.minPrice = min ? +min : null;
+  filters.maxPrice = max ? +max : null;
+  render();
+});
+document.getElementById('resetFilter').addEventListener('click', ()=>{
+  document.getElementById('minPrice').value = '';
+  document.getElementById('maxPrice').value = '';
+  filters.minPrice = null; filters.maxPrice = null; filters.category = "All";
+  categorySelect.value = "All";
+  document.querySelectorAll('.cat-btn').forEach(x=>x.classList.remove('active'));
+  document.querySelector('.cat-btn[data-cat="All"]').classList.add('active');
+  render();
+});
+
+/* local storage cart sync */
+function loadCart(){ try{ cart = JSON.parse(localStorage.getItem('elex_cart')||'[]'); }catch(e){ cart=[] } updateCartUI(); }
+function saveCart(){ localStorage.setItem('elex_cart', JSON.stringify(cart)); updateCartUI(); }
+
+/* window events */
+window.addEventListener('load', ()=>{
+  // if URL provided category parameter, initialize
+  if(selectedCategoryFromURL){
+    filters.category = selectedCategoryFromURL;
+  }
+  initCategories();
+  render();
+  loadCart();
+});
+
+/* ensure cart UI updates on change */
+function updateCartUI(){ updateCartUI_internal(); }
+function updateCartUI_internal(){
+  cartList.innerHTML = "";
+  if(cart.length===0){ cartList.innerHTML = `<div style="padding:12px;color:var(--muted)">Your cart is empty.</div>`; cartTotal.innerText = 'Total: ₹0'; cartCount.innerText = '0'; return; }
+  let total=0;
+  cart.forEach(item=>{
+    const row = document.createElement('div');
+    row.className='cart-item';
+    row.innerHTML = `
+      <img src="${item.image}" alt="${escapeHtml(item.name)}">
+      <div class="meta">
+        <div style="font-weight:700">${escapeHtml(item.name)}</div>
+        <div style="font-size:13px;color:var(--muted);">₹${item.price} × ${item.quantity}</div>
+        <div class="qty">
+          <button data-action="minus" data-id="${item.id}">−</button>
+          <div style="padding:0 8px">${item.quantity}</div>
+          <button data-action="plus" data-id="${item.id}">+</button>
+          <button data-action="remove" data-id="${item.id}" style="margin-left:10px;background:#f6f6f6;padding:6px;border-radius:8px;border:1px solid #eee;cursor:pointer">Remove</button>
+        </div>
+      </div>
+    `;
+    cartList.appendChild(row);
+    total += (item.price||0) * item.quantity;
+  });
+  cartTotal.innerText = `Total: ₹${total}`;
+  cartCount.innerText = `${cart.reduce((s,i)=>s+i.quantity,0)}`;
+
+  // attach qty handlers
+  cartList.querySelectorAll('button[data-action]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = +btn.dataset.id;
+      const action = btn.dataset.action;
+      if(action === 'plus'){ const it = cart.find(x=>x.id===id); if(it){ it.quantity++; } }
+      if(action === 'minus'){ const it = cart.find(x=>x.id===id); if(it){ it.quantity = Math.max(1, it.quantity-1); } }
+      if(action === 'remove'){ cart = cart.filter(x=>x.id!==id); }
+      localStorage.setItem('elex_cart', JSON.stringify(cart));
+      updateCartUI_internal();
+    });
+  });
+}
+</script>
+
+</body>
+</html>

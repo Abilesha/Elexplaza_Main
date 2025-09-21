@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Projects | Elexplaza</title>
+  <style>
+    body {
+      margin:0;
+      font-family:'Segoe UI', sans-serif;
+      background:#f9f6ff;
+      color:#333;
+    }
+    .hero {
+      text-align:center;
+      padding:60px 20px;
+      background:#6a0dad;
+      color:white;
+    }
+    .hero h1 {
+      margin:0;
+      font-size:2.4rem;
+    }
+    .container {
+      max-width:1100px;
+      margin:50px auto;
+      padding:0 20px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+    }
+    .card {
+      background:white;
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 6px 18px rgba(0,0,0,0.1);
+      display:flex;
+      flex-direction:column;
+      text-decoration:none;
+      color:inherit;
+      transition:0.3s;
+    }
+    .card:hover {
+      transform:translateY(-6px);
+      box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    }
+    .card img {
+      height:200px;
+      width:100%;
+      object-fit:cover;
+    }
+    .card-body {
+      padding:20px;
+      flex:1;
+    }
+    .card h3 {
+      margin:0 0 10px;
+      font-size:1.2rem;
+      color:#222;
+    }
+    .card p {
+      font-size:0.9rem;
+      color:#555;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <h1>📑 All Our Projects</h1>
+    <p>Explore the complete list of innovative projects developed at Elexplaza</p>
+  </section>
+
+  <section class="container">
+
+    <!-- Project 1 -->
+    <a href="blog.html?id=smart-irrigation" class="card">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.Fw6MvznbJr4r_JTR393p6wHaD8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Smart Irrigation System">
+      <div class="card-body">
+        <h3>Smart Irrigation System</h3>
+        <p>IoT-based irrigation system that waters plants automatically depending on soil moisture.</p>
+      </div>
+    </a>
+
+    <!-- Project 2 -->
+    <a href="blog.html?id=voice-home-automation" class="card">
+      <img src="https://blog.techdesign.com/wp-content/uploads/2018/06/Smart-Home_800.jpg" alt="Voice Controlled Home">
+      <div class="card-body">
+        <h3>Voice Controlled Home</h3>
+        <p>Controlling appliances using Alexa/Google Assistant voice commands for smart living.</p>
+      </div>
+    </a>
+
+    <!-- Project 3 -->
+    <a href="blog.html?id=smart-waste-bin" class="card">
+      <img src="https://blog.velosiot.com/hs-fs/hubfs/smart%20bin.jpg?width=1788&name=smart%20bin.jpg" alt="Smart Waste Bin">
+      <div class="card-body">
+        <h3>Smart Waste Bin</h3>
+        <p>A waste bin that opens with sensors and sends alerts when it’s full.</p>
+      </div>
+    </a>
+
+    <!-- Project 4 -->
+    <a href="blog.html?id=gesture-robot" class="card">
+      <img src="https://rootsaid.com/wp-content/uploads/2018/07/GestureControllled.jpg" alt="Gesture Controlled Robot">
+      <div class="card-body">
+        <h3>Gesture Controlled Robot</h3>
+        <p>A robot that moves based on hand gestures using accelerometer sensors.</p>
+      </div>
+    </a>
+
+    <!-- Project 5 -->
+    <a href="blog.html?id=solar-tracker" class="card">
+      <img src="https://i.ytimg.com/vi/Okvyq91Q-0k/maxresdefault.jpg" alt="Dual Axis Solar Tracker">
+      <div class="card-body">
+        <h3>Dual Axis Solar Tracker</h3>
+        <p>A solar panel system that tracks the sun for maximum efficiency.</p>
+      </div>
+    </a>
+
+  </section>
+
+</body>
+</html>

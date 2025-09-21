@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us</title>
+  <style>
+    body {
+      margin:0;
+      font-family:'Segoe UI', sans-serif;
+      background:#f9f6ff;
+      color:#333;
+    }
+    
+    .container {
+      max-width:700px;
+      margin:50px auto;
+      background:white;
+      padding:40px;
+      border-radius:16px;
+      box-shadow:0 6px 20px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color:#6a0dad;
+      text-align:center;
+      margin-bottom:30px;
+    }
+    label {
+      display:block;
+      margin:15px 0 6px;
+      font-weight:600;
+    }
+    input, select, textarea {
+      width:100%;
+      padding:12px;
+      border:1px solid #ccc;
+      border-radius:8px;
+      font-size:1rem;
+      margin-bottom:10px;
+    }
+    textarea {
+      height:120px;
+    }
+    .submit-btn {
+      width:100%;
+      padding:14px;
+      background:#6a0dad;
+      color:white;
+      border:none;
+      border-radius:8px;
+      font-size:1.1rem;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    .submit-btn:hover {
+      background:#520a9e;
+    }
+    .success-msg {
+      text-align:center;
+      color:green;
+      margin-top:15px;
+      display:none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Contact Us</h1>
+
+  <!-- Contact Form -->
+  <form id="contactForm">
+    <label for="name">Name*</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="email">Email*</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="phone">Phone Number*</label>
+    <input type="tel" id="phone" name="phone" required>
+
+    <label for="role">You are a*</label>
+    <select id="role" name="role" required>
+      <option value="" disabled selected>Select one</option>
+      <option value="Student">Student</option>
+      <option value="Startup">Startup</option>
+      <option value="Administration">Administration</option>
+    </select>
+
+    <label for="need">What do you need?*</label>
+    <select id="need" name="need" required>
+      <option value="" disabled selected>Select one</option>
+      <option value="Course">Course</option>
+      <option value="Electrical Component">Electrical Component</option>
+      <option value="Create Project">Create Project</option>
+      <option value="Bulk Order">Bulk Order</option>
+      <option value="Project Idea">Project Idea</option>
+      <option value="Others">Others</option>
+    </select>
+
+    <label for="message">Write your message*</label>
+    <textarea id="message" name="message" required></textarea>
+
+    <button type="submit" class="submit-btn">Submit</button>
+  </form>
+
+  <!-- Success Message -->
+  <div class="success-msg" id="successMessage">✅ Opening WhatsApp...</div>
+</div>
+
+<script>
+  const form = document.getElementById("contactForm");
+  const successMessage = document.getElementById("successMessage");
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+    const name = formData.get("name");
+    const email = formData.get("email");
+    const phone = formData.get("phone");
+    const role = formData.get("role");
+    const need = formData.get("need");
+    const message = formData.get("message");
+
+    // ✅ WhatsApp number of admin (change this to your number)
+    const adminNumber = "917448558789";
+
+    // ✅ Build WhatsApp message
+    const whatsappText = `Hello, I would like to make a query:
+- Name: ${name}
+- Email: ${email}
+- Phone: ${phone}
+- Role: ${role}
+- Need: ${need}
+- Message: ${message}`;
+
+    const whatsappURL = `https://wa.me/${adminNumber}?text=${encodeURIComponent(whatsappText)}`;
+
+    // ✅ Show success + Redirect
+    successMessage.style.display = "block";
+    setTimeout(() => {
+      window.open(whatsappURL, "_blank");
+      form.reset();
+    }, 800);
+  });
+</script>
+
+</body>
+</html>

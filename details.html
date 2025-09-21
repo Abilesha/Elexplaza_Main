@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Product — Elexplaza</title>
+<style>
+  :root{ --purple:#6a0dad; --muted:#666; --bg:linear-gradient(135deg,#f5f0ff,#e8dbff) }
+  *{box-sizing:border-box}
+  body{ font-family:'Segoe UI',sans-serif; margin:0; background:var(--bg); color:#222 }
+  .container{ max-width:1100px; margin:28px auto;padding:20px }
+  .back { color:var(--purple); text-decoration:none; display:inline-block; margin-bottom:14px; font-weight:700 }
+  .detail-hero {
+    display:flex; gap:24px; align-items:flex-start;
+    background:rgba(255,255,255,0.95); padding:20px; border-radius:14px; box-shadow:0 10px 30px rgba(106,13,173,0.06);
+  }
+  .hero-media{ width:420px; max-width:42%; background:#faf7ff; padding:24px; border-radius:12px; display:flex;align-items:center;justify-content:center }
+  .hero-media img{ max-width:100%; max-height:360px; object-fit:contain }
+  .hero-content{ flex:1; display:flex; flex-direction:column }
+  .hero-content h1{ margin:0; color:var(--purple) }
+  .price { font-size:1.6rem; color:#8e44ad; font-weight:800; margin-top:8px }
+  .meta { color:var(--muted); margin-top:8px }
+  .cta-row{ display:flex; gap:12px; margin-top:16px }
+  .btn { padding:12px 18px; border-radius:10px; border:none; cursor:pointer; font-weight:800 }
+  .btn-cart{ background:var(--purple); color:white }
+  .btn-buy{ background:linear-gradient(90deg,#7a4fff,#8e44ad); color:white }
+
+  .tabs { display:flex; gap:12px; margin-top:20px }
+  .tab { padding:10px 12px; border-radius:10px; background:#faf7ff; cursor:pointer; color:var(--muted) }
+  .tab.active{ background:linear-gradient(90deg,#fff,#f2ebff); color:var(--purple); box-shadow:0 8px 20px rgba(122,79,255,0.06) }
+
+  .section { margin-top:20px; background:white;padding:18px;border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,0.04) }
+
+  .specs table { width:100%; border-collapse:collapse }
+  .specs td{ padding:8px 6px; border-top:1px solid #f0eef8 }
+  .specs td:first-child{ width:40%; color:var(--muted) }
+
+  .faq-item { margin-bottom:10px }
+  .footer-cta { margin-top:18px; display:flex; gap:12px; align-items:center }
+  @media(max-width:900px){
+    .detail-hero{ flex-direction:column }
+    .hero-media{ width:100% }
+    .hero-content{ width:100% }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" id="backLink" href="Product.html">← Back to Products</a>
+
+    <div class="detail-hero" id="detailHero">
+      <div class="hero-media"><img id="prodImg" src="" alt=""></div>
+      <div class="hero-content">
+        <h1 id="prodTitle">Product name</h1>
+        <div class="price" id="prodPrice">₹0</div>
+        <div class="meta" id="prodCategory">Category</div>
+
+        <div class="cta-row">
+          <button class="btn btn-cart" id="addCartBtn">Add to Cart</button>
+          <button class="btn btn-buy" id="buyNowBtn">Buy Now (WhatsApp)</button>
+          <a id="shareWhats" class="back" style="margin-left:auto;color:#25D366;text-decoration:none;font-weight:800">Chat on WhatsApp</a>
+        </div>
+
+        <div style="margin-top:12px;color:var(--muted)">Quick overview:</div>
+        <div id="prodShort" style="margin-top:8px;color:#333"></div>
+      </div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <div class="tab active" data-tab="features">Features & Uses</div>
+      <div class="tab" data-tab="specs">Specifications</div>
+      <div class="tab" data-tab="faq">Common Queries</div>
+    </div>
+
+    <div class="section" id="tabContent">
+      <!-- content replaced by JS -->
+    </div>
+
+    <div style="margin-top:18px;text-align:center">
+      <button id="openCartFromDetail" class="btn" style="background:#eee;color:#222">View Cart</button>
+    </div>
+  </div>
+
+  <!-- re-use localStorage cart and open WhatsApp for buy -->
+  <script>
+    
+    const products = [
+      { id: 1, name: "esp wroom 32 dev module 30 pin ", price: 499, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYd6mB2UQyz-e8KKLqWNDM1a229M3hjZFThRGiCD6NO5WFuO96H3tvd9A_4ALYM4TerV4&usqp=CAU", category: "Microcontrollers" },
+      { id: 2, name: "Arduino UNO DIP", price: 799, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU2MQcU490To7FEpr6zAkAQWfwJ5YdpOcBNA&s", category: "Microcontrollers" },
+      { id: 3, name: "arduino USB A TO B", price: 80, image: "https://res.cloudinary.com/rsc/image/upload/b_rgb:FFFFFF,c_pad,dpr_1.0,f_auto,q_auto,w_700/c_pad,w_700/Y2527123-01", category: "Microcontrollers"},
+      { id: 4, name: "esp 32 cam ", price: 650, image: "https://docs.sunfounder.com/projects/galaxy-rvr/en/latest/_images/esp32_cam.png", category: "Microcontrollers" },
+      { id: 5, name: "FTDI programmer", price: 259, image: "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTMYY_kNc08tSll088XrkhgzC5kS3Fv5iAq9GFGkOTPktI_7ALKRhx2fuG2ZP8b9uvgCBMd_-qG5gFE-fKm9YBAfp-oZkcDyUbdAsm_E5sQ4z-bv1Zuh58V", category: "Microcontrollers" },
+      { id: 6, name: " ESP32 DevKit V1 (38-pin)", price: 595, image: "https://robu.in/wp-content/uploads/2021/12/1PCS-ESP32-Development-Board-WiFi-Bluetooth-Ultra-Low-Power-Consumption-Dual-Core-ESP-32-ESP-32S.jpg", category: "Microcontrollers"},
+      { id: 7, name: "Arduino NANO", price: 299, image: "https://www.tekparts.in/wp-content/uploads/2019/10/ARDUINO-NANO-1.jpg", category: "Microcontrollers" },
+      { id: 8, name: "ESP32 S3  devkitC-1 ", price: 1750, image: "https://www.voltaat.com/cdn/shop/files/es-esp32-s3-devkitc-1-n16r8-1129927973.webp?v=1739385459", category: "Microcontrollers" },
+      { id: 9, name: "raspberry pi  4 8Gb ram", price: 0, image: "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTc5vz5TFL18JSZ33FZYvPmA7PIPwohpvxOVe1ULbjxTzmd7xTBYx_hjEqVB83BqI4Gf12ganIvqMg0DUpvorjzh5j487SI63KKviUTBCEMhtIR-02lH3yTBw", category: "Microcontrollers" },
+      { id: 10, name: "raspberry pi 4 4gb", price: 0, image: "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSaHdIIi0nriTN36EN4UUrFYN1Yw0Qkuqnt51g6yL0WJyj5vUkej5ZsrAGgrgxzkYNgfZxZIJqNXYo9i5mwQrvvlT5VxRwGbDsRwyCFG0Uwvkj_0tfLVtnZOg", category: "Microcontrollers"},
+      { id: 11, name:"raspberry pi zero ", price:0, image:"https://robocraze.com/cdn/shop/files/Raspberry_Pi_Zero.png?v=1743772834&width=493", category: "Microcontrollers" },
+      { id: 12, name: "MPU 6050", price: 250, image: "https://5.imimg.com/data5/NN/GO/MY-9380557/mpu-6050-gyro-sensor-module.jpg", category: "Sensors" },
+      { id: 13, name: "MAX30100", price: 320, image: "https://sunelectronics.co.in/wp-content/uploads/2023/10/max30100.jpg", category: "Sensors" },
+      { id: 14, name: "EMG Muscle sensor V3", price: 1875, image: "https://robu.in/wp-content/uploads/2019/02/Advancer-Technologies-EMG-Muscle-Sensor-V3.0-With-Cable-And-Electrodes-2.jpg", category: "Sensors"},
+      { id: 15, name: "GPS module NEO-6M", price: 565, image: "https://lastminuteengineers.com/wp-content/uploads/featuredimages/Tutorial-for-Interfacing-NEO-6M-GPS-Module-with-Arduino.webp", category: "Sensors" },
+      { id: 17, name: "GSM module SIM800L", price: 380, image: "https://www.electronics-lab.com/wp-content/uploads/2019/08/SIM800L__05565.1467062281.1280.1280.jpg", category: "Sensors"},
+      { id: 18, name: "Push button module", price: 75, image: "https://makerbazar.in/cdn/shop/products/MicroSwithModule-2.webp?v=1672649314", category: "Sensors" },
+      { id: 19, name: "TTP223B(Capacitive touch module)", price: 49, image: "https://www.flyrobo.in/image/cache/wp/gj/ttp223b-capacitive-touch-key-sensor-module/ttp223b-capacitive-touch-key-sensor-module1-550x550.webp", category: "Sensors" },
+      { id: 21, name: "AD8232 ECG module", price: 750, image: "https://m.media-amazon.com/images/I/51pRSDzKeDL.jpg", category: "Sensors"},
+      { id: 22, name:"Buzzer Module", price: 145, image:"https://m.media-amazon.com/images/I/41ZV1VhmcUL.jpg", category: "Sensors" },
+      { id: 23, name: "Coin vibrator", price: 50, image: "https://m.media-amazon.com/images/I/51sGUwI4bKL._AC_UF1000,1000_QL80_.jpg", category: "Sensors"},
+      { id: 24, name:"Powerbank module/5v charging module", price: 80, image:"https://stemvolt.in/wp-content/uploads/2025/03/5V-Power-Bank-Charging-Circuit-Module-1.png", category: "Sensors" },
+      { id: 25, name:"Breadboard mini", price: 75, image:"https://robu.in/wp-content/uploads/2017/08/colourfulminibreadboard-white.jpg", category: "Wires and boards" },
+      { id: 26, name: "Jumper wires", price: 40, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXCtMkccGoq0exjvZkBU_qLQnfZFKYj2Lo-w&s", category: "Wires and boards"},
+      { id: 27, name:"HandHeld Buffing Machine", price: 0, image:"https://cdn.mscdirect.com/global/images/ProductImages/1343949-21.jpg", category: "Power tools" },
+      { id: 28, name:"RFID Module(RC522)", price: 180, image:"https://www.engineersgarage.com/wp-content/uploads/2021/12/P25-01.jpg", category: "Sensors" },
+      { id: 29, name: "Relay Module(5V,SINGLE CHANNEL)", price: 90, image: "https://adiy.in/wp-content/uploads/2022/04/A85128_1-CHANNEL-RELAY-BOARD-WITHOUT-OPTO-5V.jpg", category: "Sensors"},
+      { id: 30, name:"max30102", price: 450, image:"https://hdelectronicseg.com/wp-content/uploads/2023/10/pulse-oximeter-spo2-medical-sensor-max30102_1024x1024_c5f54124-619d-4bfe-9855-dbd5f2fd819a_470x.webp", category: "Sensors" },
+      { id: 31, name:"IR sensor ", price: 75, image:"https://compoindia.com/wp-content/uploads/2021/06/ir.jpg", category: "Sensors" },
+      { id: 32, name: "I2C module", price: 150, image: "https://electricalbro.in/wp-content/uploads/2024/11/I2C-Serial-Interface-Board-Module.jpg", category: "Sensors"},
+      { id: 33, name:"FTDI programmer", price: 350, image:"https://cdn-learn.adafruit.com/guides/images/000/000/194/medium800/284-03.jpg", category: "Sensors" }
+    ];
+
+    /* helpers */
+    function getParam(name){ return new URLSearchParams(location.search).get(name); }
+    function escapeHtml(s){ return s ? s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') : s; }
+
+    // find product by id
+    const pid = +getParam('id');
+    const product = products.find(p=>p.id === pid);
+    if(!product){
+      document.body.innerHTML = '<div style="padding:40px;text-align:center">Product not found. <a href="Product.html">Back to products</a></div>';
+    } else {
+      document.getElementById('prodImg').src = product.image;
+      document.getElementById('prodTitle').innerText = product.name;
+      document.getElementById('prodPrice').innerText = product.price>0 ? '₹'+product.price : 'Contact for price';
+      document.getElementById('prodCategory').innerText = product.category;
+      document.getElementById('prodShort').innerText = `${product.name} — ${product.category} | High quality, tested parts for projects and prototyping.`;
+
+      // back link preserve category param if present
+      const urlCat = new URLSearchParams(location.search).get('category');
+      document.getElementById('backLink').href = urlCat ? `Product.html?category=${encodeURIComponent(urlCat)}` : 'Product.html';
+
+      // tabs content generator (generic but helpful)
+      const features = [
+        `${product.name} is easy to integrate in breadboard projects.`,
+        `Low power consumption and reliable performance.`,
+        `Ideal for prototyping & student projects.`,
+        `Works seamlessly with Arduino/ESP toolchains.`,
+      ];
+      const uses = [
+        `Prototyping circuits`,
+        `IoT projects & sensors`,
+        `Robotics & automation`,
+      ];
+      const specs = [
+        ['Product','' + product.name],
+        ['Category', product.category],
+        ['Typical price', product.price>0 ? '₹'+product.price : 'Contact'],
+        ['Pack contents','Single module / board'],
+        ['Compatibility','Arduino / ESP / Raspberry (depending on module)']
+      ];
+      const faqs = [
+        {q:'Do you provide warranty?', a:'Most modules come without manufacturer warranty; please check product page or contact support for specific items.'},
+        {q:'Can I get bulk pricing?', a:'Yes — use Bulk Order option in Contact or message via WhatsApp.'},
+        {q:'Do you ship internationally?', a:'Currently we ship within India. For other locations, contact support.'}
+      ];
+
+      const tabContent = document.getElementById('tabContent');
+      function renderTab(name){
+        if(name==='features'){
+          tabContent.innerHTML = `<h3>Features</h3>
+            <ul>${features.map(f=>`<li>${escapeHtml(f)}</li>`).join('')}</ul>
+            <h3 style="margin-top:12px">Common Uses</h3>
+            <ul>${uses.map(u=>`<li>${escapeHtml(u)}</li>`).join('')}</ul>
+          `;
+        } else if(name==='specs'){
+          tabContent.innerHTML = `<h3>Specifications</h3>
+            <div class="specs">
+              <table>${specs.map(s=>`<tr><td>${escapeHtml(s[0])}</td><td>${escapeHtml(s[1])}</td></tr>`).join('')}</table>
+            </div>
+          `;
+        } else {
+          tabContent.innerHTML = `<h3>Common Questions</h3>
+            ${faqs.map(f=>`<div class="faq-item"><strong>${escapeHtml(f.q)}</strong><div style="color:var(--muted)">${escapeHtml(f.a)}</div></div>`).join('')}
+          `;
+        }
+      }
+      renderTab('features');
+
+      // tab switching
+      document.querySelectorAll('.tab').forEach(t=>{
+        t.addEventListener('click', ()=>{
+          document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+          t.classList.add('active');
+          renderTab(t.dataset.tab);
+        });
+      });
+
+      /* CART integration (localStorage elex_cart) */
+      function getCart(){ try{ return JSON.parse(localStorage.getItem('elex_cart')||'[]'); }catch(e){ return []; } }
+      function saveCart(c){ localStorage.setItem('elex_cart', JSON.stringify(c)); }
+      document.getElementById('addCartBtn').addEventListener('click', ()=>{
+        const c = getCart();
+        const ex = c.find(i=>i.id===product.id);
+        if(ex) ex.quantity += 1; else c.push({ id:product.id, name:product.name, price:product.price, image:product.image, quantity:1 });
+        saveCart(c);
+        alert('Added to cart');
+      });
+
+      document.getElementById('buyNowBtn').addEventListener('click', ()=>{
+        const msg = encodeURIComponent(`Hello! I want to buy: ${product.name} (${product.price>0?('₹'+product.price):'Contact'}). Please confirm availability & delivery.`);
+        window.open(`https://wa.me/917448558789?text=${msg}`,'_blank');
+      });
+
+      document.getElementById('shareWhats').href = `https://wa.me/917448558789?text=${encodeURIComponent('Hi, I have a question about '+product.name)}`;
+
+      // open cart view (quick)
+      document.getElementById('openCartFromDetail').addEventListener('click', ()=> window.location.href = 'Product.html');
+    }
+  </script>
+</body>
+</html>
